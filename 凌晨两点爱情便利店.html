@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="凌晨两点爱情便利店 · 货架成分鉴定 | The 2AM Love Convenience Store">
+<title>凌晨两点爱情便利店 · 货架成分鉴定</title>
+<style>
+:root{
+  --bg1:#F5F9FC; --bg2:#FDF6F8;
+  --blue:#A8D8EA; --blue-deep:#7FB8D4;
+  --pink:#F6C6D0; --pink-deep:#E8A0B0;
+  --ink:#3A4750; --ink-soft:#6B7A85;
+  --card:#FFFFFF; --paper:#FFFDF7; --line:#E6DCCB;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 55%,#F9F4F8 100%);
+  background-attachment:fixed;
+  line-height:1.8; letter-spacing:0.04em;
+  min-height:100vh; overflow-x:hidden;
+}
+body.en{letter-spacing:0.015em;line-height:1.75;}
+::selection{background:var(--pink);color:var(--ink);}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input{font-family:inherit;letter-spacing:inherit;}
+
+/* 装饰 */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;background:var(--blue);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.55;animation:twinkle 4s ease-in-out infinite;}
+.star.pink{background:var(--pink);}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(168,216,234,.28));border:1px solid rgba(168,216,234,.35);animation:floatUp linear infinite;}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:.5;}50%{transform:scale(1.35) rotate(20deg);opacity:.85;}}
+@keyframes floatUp{0%{transform:translateY(12vh) scale(.8);opacity:0;}12%{opacity:.8;}88%{opacity:.5;}100%{transform:translateY(-105vh) scale(1.1);opacity:0;}}
+
+.wrap{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:28px 18px 60px;}
+.screen{display:none;animation:fadeIn .5s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.card{
+  background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+  box-shadow:0 10px 34px rgba(122,158,180,.14);padding:30px 26px;
+}
+
+/* 语言切换 */
+.lang-switch{
+  position:fixed;top:14px;right:14px;z-index:40;display:flex;gap:4px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1.5px solid #E4EEF5;border-radius:999px;padding:4px;
+  box-shadow:0 6px 18px rgba(122,158,180,.2);
+}
+.lang-switch button{
+  padding:5px 13px;border-radius:999px;font-size:13px;color:var(--ink-soft);
+  transition:.25s;letter-spacing:.06em;white-space:nowrap;
+}
+.lang-switch button.on{background:linear-gradient(120deg,var(--blue),var(--pink));color:#fff;font-weight:700;}
+
+/* 首页 */
+.store-sign{text-align:center;margin-bottom:22px;animation:bob 5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.store-emoji{font-size:56px;display:block;filter:drop-shadow(0 6px 12px rgba(168,216,234,.4));}
+.open-tag{display:inline-block;margin-top:10px;padding:5px 18px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--pink));color:#fff;font-size:14px;letter-spacing:.22em;box-shadow:0 4px 12px rgba(168,216,234,.4);}
+h1.title{text-align:center;font-size:30px;line-height:1.5;letter-spacing:.08em;margin:14px 0 6px;background:linear-gradient(120deg,#5A87A8,#3A4750 45%,#C98A9B);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;}
+body.en h1.title{font-size:27px;letter-spacing:.02em;}
+.subtitle{text-align:center;font-size:16px;color:var(--ink-soft);margin-bottom:26px;line-height:1.9;}
+.subtitle em{font-style:normal;color:var(--pink-deep);}
+.field{margin-bottom:24px;}
+.field label{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:8px;letter-spacing:.1em;}
+.field input{width:100%;padding:14px 18px;border-radius:16px;font-size:16px;color:var(--ink);border:1.5px solid #DCEAF3;background:#FBFDFF;outline:none;transition:.3s;}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(168,216,234,.25);background:#fff;}
+.field input::placeholder{color:#AEBCC6;}
+.btn-main{display:block;width:100%;padding:17px 20px;border-radius:20px;text-align:center;font-size:17px;font-weight:700;color:#fff;letter-spacing:.08em;background:linear-gradient(120deg,var(--blue-deep),#93C6E0 45%,var(--pink-deep));background-size:180% 180%;animation:gradFlow 6s ease infinite;box-shadow:0 10px 24px rgba(147,190,214,.45);transition:transform .25s,box-shadow .25s;}
+@keyframes gradFlow{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(147,190,214,.55);}
+.btn-main:active{transform:translateY(0) scale(.98);}
+.btn-sub{display:block;width:100%;margin-top:14px;padding:14px 20px;border-radius:20px;text-align:center;font-size:15px;color:var(--ink-soft);background:rgba(255,255,255,.75);border:1.5px dashed var(--blue);transition:.25s;letter-spacing:.08em;}
+.btn-sub:hover{color:var(--ink);border-color:var(--pink);background:#fff;}
+.shelf-box{margin-bottom:26px;border-radius:20px;background:rgba(255,255,255,.6);border:1.5px solid #EAF2F8;overflow:hidden;}
+.shelf-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.06em;text-align:left;}
+.shelf-head .arrow{transition:transform .35s;color:var(--blue-deep);font-size:13px;flex:0 0 auto;}
+.shelf-box.open .shelf-head .arrow{transform:rotate(180deg);}
+.shelf-body{max-height:0;transition:max-height .5s ease;overflow:hidden;}
+.shelf-box.open .shelf-body{max-height:460px;overflow-y:auto;}
+.shelf-scroll{display:flex;gap:12px;padding:4px 18px 20px;}
+.shelf-item{flex:0 0 100px;background:#fff;border:1.5px solid #EDF3F8;border-radius:16px;padding:14px 8px;text-align:center;transition:.25s;box-shadow:0 4px 10px rgba(122,158,180,.08);}
+.shelf-item:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 8px 18px rgba(232,160,176,.22);}
+.shelf-item .e{font-size:30px;display:block;margin-bottom:8px;}
+.shelf-item .n{font-size:13px;color:var(--ink-soft);line-height:1.5;display:block;}
+body.en .shelf-item .n{font-size:12px;line-height:1.45;}
+.shelf-tip{padding:0 18px 16px;font-size:13px;color:#AEBCC6;}
+
+/* 答题 */
+.quiz-head{margin-bottom:18px;}
+.qprog-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;}
+.qprog-text{font-size:22px;font-weight:800;color:var(--blue-deep);letter-spacing:.1em;flex:0 0 auto;}
+.qprog-text small{font-size:14px;color:var(--ink-soft);font-weight:400;}
+.qhint{font-size:13.5px;color:var(--pink-deep);text-align:right;}
+.progress{height:10px;border-radius:99px;background:#E9F1F7;overflow:hidden;box-shadow:inset 0 1px 3px rgba(122,158,180,.15);}
+#progbar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .5s cubic-bezier(.4,0,.2,1);}
+.qcard.anim-out{animation:slideOut .28s ease forwards;}
+.qcard.anim-in{animation:slideIn .38s ease;}
+@keyframes slideOut{to{opacity:0;transform:translateX(-30px);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(34px);}to{opacity:1;transform:translateX(0);}}
+.q-num-tag{display:inline-block;padding:4px 14px;border-radius:999px;font-size:13px;background:linear-gradient(90deg,rgba(168,216,234,.3),rgba(246,198,208,.3));color:var(--ink-soft);margin-bottom:14px;letter-spacing:.12em;}
+.qtitle{font-size:18.5px;font-weight:700;line-height:1.8;margin-bottom:22px;}
+body.en .qtitle{font-size:17.5px;line-height:1.7;}
+.opts{display:flex;flex-direction:column;gap:13px;}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 17px;border-radius:18px;font-size:16px;line-height:1.75;background:#FBFDFF;border:1.5px solid #E4EEF5;color:var(--ink);transition:transform .2s,background .25s,border-color .25s,box-shadow .25s;}
+.opt:hover{border-color:var(--blue);background:#fff;transform:translateX(5px);box-shadow:0 6px 16px rgba(168,216,234,.22);}
+.opt.picked{border-color:var(--pink-deep);background:linear-gradient(120deg,rgba(246,198,208,.18),rgba(168,216,234,.15));box-shadow:0 6px 16px rgba(232,160,176,.25);}
+.opt .dot{flex:0 0 26px;height:26px;border-radius:50%;margin-top:3px;background:linear-gradient(135deg,var(--blue),var(--pink));color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:0;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;}
+.btn-ghost{padding:11px 22px;border-radius:16px;font-size:15px;color:var(--ink-soft);background:rgba(255,255,255,.8);border:1.5px solid #E4EEF5;transition:.25s;letter-spacing:.06em;flex:0 0 auto;}
+.btn-ghost:hover{color:var(--ink);border-color:var(--blue);}
+.btn-ghost:disabled{opacity:.35;cursor:not-allowed;}
+.nav-tip{font-size:13px;color:#AEBCC6;text-align:right;}
+#printing{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:rgba(245,249,252,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+#printing.show{display:flex;}
+#printing .printer{font-size:52px;animation:bob 1.2s ease-in-out infinite;}
+#printing p{font-size:16px;color:var(--ink-soft);letter-spacing:.12em;text-align:center;padding:0 24px;}
+
+/* 小票 */
+.receipt-zone{position:relative;margin-top:8px;}
+.receipt{
+  position:relative;background:var(--paper);color:#4A4438;padding:34px 26px 30px;margin:14px 0 26px;
+  box-shadow:0 12px 34px rgba(122,158,180,.18);font-size:15px;line-height:1.85;--n:13px;
+  -webkit-mask:
+    radial-gradient(circle 7.5px at 50% 0,#0000 97%,#000) 0 0/15px var(--n) repeat-x,
+    radial-gradient(circle 7.5px at 50% 100%,#0000 97%,#000) 0 100%/15px var(--n) repeat-x,
+    linear-gradient(#000,#000) 0 var(--n)/100% calc(100% - 2*var(--n)) no-repeat;
+  mask:
+    radial-gradient(circle 7.5px at 50% 0,#0000 97%,#000) 0 0/15px var(--n) repeat-x,
+    radial-gradient(circle 7.5px at 50% 100%,#0000 97%,#000) 0 100%/15px var(--n) repeat-x,
+    linear-gradient(#000,#000) 0 var(--n)/100% calc(100% - 2*var(--n)) no-repeat;
+}
+body.en .receipt{font-size:14.5px;letter-spacing:.01em;}
+.rp-head{text-align:center;}
+.rp-store{font-size:19px;font-weight:800;letter-spacing:.14em;color:#3D4A54;}
+.rp-store-sub{font-size:13px;color:#9A917F;letter-spacing:.3em;margin-top:2px;}
+.rp-meta{display:flex;justify-content:space-between;font-size:13.5px;color:#8A8271;margin-top:14px;letter-spacing:.05em;gap:8px;flex-wrap:wrap;}
+.rp-dash{border:none;border-top:2px dashed var(--line);margin:16px 0;}
+.rp-sec-t{font-size:13px;color:#9A917F;letter-spacing:.24em;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.rp-sec-t::after{content:"";flex:1;border-top:1px dashed var(--line);}
+.top1-emoji{font-size:58px;text-align:center;display:block;margin:6px 0 4px;filter:drop-shadow(0 6px 10px rgba(232,160,176,.3));animation:bob 4.5s ease-in-out infinite;}
+.top1-name{font-size:21px;font-weight:800;text-align:center;line-height:1.7;color:#3D4A54;}
+body.en .top1-name{font-size:18px;line-height:1.6;}
+.top1-rank{text-align:center;font-size:12.5px;color:#C98A9B;letter-spacing:.3em;margin-bottom:8px;}
+.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0 6px;}
+.tag{padding:4px 15px;border-radius:999px;font-size:13.5px;letter-spacing:.08em;background:linear-gradient(90deg,rgba(168,216,234,.28),rgba(246,198,208,.3));color:#54707F;border:1px solid rgba(168,216,234,.5);}
+.tag.mbti{background:rgba(246,198,208,.22);border-color:rgba(232,160,176,.45);color:#B0707F;}
+.sub-item{display:flex;align-items:center;gap:14px;background:rgba(168,216,234,.12);border:1px dashed rgba(127,184,212,.55);border-radius:16px;padding:13px 16px;}
+.sub-item .e{font-size:34px;flex:0 0 auto;}
+.sub-item .t b{display:block;font-size:15.5px;color:#3D4A54;line-height:1.6;}
+.sub-item .t span{font-size:13px;color:#8A8271;}
+.dims{margin-top:4px;}
+.dim-row{margin-bottom:15px;}
+.dim-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#5C6670;gap:8px;}
+.dim-label b{color:#3D4A54;font-weight:700;}
+.dim-label .pct{font-weight:800;color:var(--pink-deep);font-size:14.5px;flex:0 0 auto;}
+.dim-track{height:12px;border-radius:99px;background:#F0E9DA;overflow:hidden;}
+.dim-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+.dim-fill.alt{background:linear-gradient(90deg,#F6C6D0,#A8D8EA);}
+.love-text{font-size:15px;line-height:2;color:#57513F;background:rgba(246,198,208,.1);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:12px 15px;}
+.pair-box{display:flex;align-items:center;gap:12px;background:rgba(168,216,234,.13);border-radius:16px;padding:13px 16px;font-size:14.5px;color:#4E6270;line-height:1.75;}
+.pair-box .e{font-size:30px;flex:0 0 auto;}
+.barcode{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:52px;margin:18px 0 6px;}
+.barcode span{display:block;background:#3D4A54;height:100%;border-radius:1px;}
+.barcode span.s{height:78%;}
+.bc-code{text-align:center;font-family:"Courier New",monospace;font-size:13px;letter-spacing:.22em;color:#8A8271;word-break:break-all;}
+.rp-foot{text-align:center;font-size:12.5px;color:#A79E8B;margin-top:14px;letter-spacing:.14em;line-height:2;}
+.screenshot-tip{text-align:center;font-size:13.5px;color:var(--ink-soft);margin:-14px 0 22px;}
+.screenshot-tip b{color:var(--pink-deep);}
+.share-banner{display:none;border-radius:20px;padding:18px 20px;margin-bottom:6px;text-align:center;background:linear-gradient(120deg,rgba(168,216,234,.35),rgba(246,198,208,.4));border:1.5px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(147,190,214,.25);animation:fadeIn .6s ease;}
+.share-banner.show{display:block;}
+.share-banner p{font-size:16px;line-height:1.9;color:var(--ink);}
+.share-banner p b{color:#C98A9B;}
+.btn-join{margin-top:12px;display:inline-block;padding:13px 30px;border-radius:999px;font-size:15.5px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--pink-deep),var(--blue-deep));box-shadow:0 8px 20px rgba(232,160,176,.4);transition:transform .25s;letter-spacing:.06em;}
+.btn-join:hover{transform:translateY(-3px) scale(1.03);}
+.actions{display:flex;flex-direction:column;gap:12px;position:relative;}
+.btn-act{position:relative;padding:14px 18px;border-radius:18px;font-size:15.5px;font-weight:600;background:#fff;border:1.5px solid #E4EEF5;color:var(--ink);transition:.25s;letter-spacing:.05em;box-shadow:0 4px 12px rgba(122,158,180,.1);}
+.btn-act:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 18px rgba(168,216,234,.3);}
+.btn-act.primary{background:linear-gradient(120deg,var(--blue-deep),var(--pink-deep));color:#fff;border:none;box-shadow:0 8px 20px rgba(147,190,214,.4);}
+.btn-act:disabled{opacity:.55;cursor:default;transform:none;}
+.act-row{display:flex;gap:12px;}
+.act-row .btn-act{flex:1;}
+.bubble-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);padding:9px 18px;border-radius:999px;font-size:13.5px;white-space:nowrap;z-index:20;background:linear-gradient(120deg,var(--blue),var(--pink));color:#fff;letter-spacing:.06em;box-shadow:0 8px 18px rgba(147,190,214,.45);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.4,0,.2,1);max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+.bubble-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--pink);}
+.bubble-tip.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.modal-mask{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(58,71,80,.35);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.modal-mask.show{display:flex;animation:fadeIn .3s ease;}
+.modal{width:100%;max-width:430px;max-height:82vh;overflow-y:auto;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 20px 50px rgba(58,71,80,.3);animation:popIn .35s cubic-bezier(.34,1.4,.64,1);}
+@keyframes popIn{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{font-size:19px;margin-bottom:14px;color:var(--ink);letter-spacing:.06em;line-height:1.6;}
+.modal .m-emoji{font-size:46px;text-align:center;display:block;margin-bottom:8px;}
+.modal .m-kw{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
+.modal .m-sec{font-size:14.5px;line-height:1.95;color:var(--ink-soft);margin-bottom:12px;}
+.modal .m-sec b{color:var(--ink);font-size:14px;letter-spacing:.14em;}
+.modal-close{display:block;margin:10px auto 0;padding:11px 40px;border-radius:999px;font-size:15px;background:linear-gradient(120deg,var(--blue),var(--pink));color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(168,216,234,.4);}
+.hist-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid #EDF3F8;background:#FBFDFF;margin-bottom:11px;transition:.25s;}
+.hist-item:hover{border-color:var(--pink);transform:translateX(4px);}
+.hist-item .e{font-size:30px;flex:0 0 auto;}
+.hist-item .t{flex:1;min-width:0;}
+.hist-item .t b{display:block;font-size:15px;color:var(--ink);line-height:1.6;}
+.hist-item .t span{font-size:13px;color:var(--ink-soft);}
+.hist-empty{text-align:center;color:#AEBCC6;font-size:14.5px;padding:26px 0;line-height:1.9;}
+.btn-danger{display:block;margin:14px auto 0;padding:10px 30px;border-radius:999px;font-size:14px;color:#C98A9B;border:1.5px dashed var(--pink);background:#fff;transition:.25s;}
+.btn-danger:hover{background:rgba(246,198,208,.15);}
+.footer-note{text-align:center;font-size:13px;color:#AEBCC6;margin-top:34px;line-height:2;letter-spacing:.08em;}
+@media (max-width:400px){
+  .wrap{padding:20px 12px 50px;}
+  .card{padding:24px 18px;}
+  .receipt{padding:30px 18px 26px;}
+  h1.title{font-size:26px;}
+  .lang-switch{top:10px;right:10px;}
+}
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="language">
+  <button type="button" id="langZh" data-lang="zh">中文</button>
+  <button type="button" id="langEn" data-lang="en">EN</button>
+</div>
+
+<div class="deco" id="deco" aria-hidden="true"></div>
+
+<div id="printing">
+  <div class="printer">🧾</div>
+  <p id="printingText">店员正在为你打印专属小票…</p>
+</div>
+
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section class="screen active" id="scr-home">
+    <div class="store-sign">
+      <span class="store-emoji">🏪</span>
+      <span class="open-tag">24H · OPEN ALL NIGHT</span>
+    </div>
+    <h1 class="title" id="homeTitle">凌晨两点<br>爱情便利店</h1>
+    <p class="subtitle" id="homeSub"></p>
+
+    <div class="card">
+      <div class="field">
+        <label for="nick" id="nickLabel">🧾 输入你的昵称 / 代号（选填，将印在专属小票上）</label>
+        <input id="nick" type="text" maxlength="16" placeholder="比如：Nora、深夜关东煮爱好者…" autocomplete="off">
+      </div>
+
+      <div class="shelf-box" id="shelfBox">
+        <button class="shelf-head" id="shelfToggle" type="button">
+          <span id="shelfTitle">🍓 便利店货架图鉴 · 全部 18 款单品</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="shelf-body">
+          <div class="shelf-scroll" id="shelfScroll"></div>
+          <p class="shelf-tip" id="shelfTip">💡 点击任意单品，可提前查看它的恋爱底色与 MBTI 偏向</p>
+        </div>
+      </div>
+
+      <button class="btn-main" id="btnStart" type="button">🚪 推开便利店玻璃门 · 开始测试</button>
+      <button class="btn-sub" id="btnHistory" type="button">🗂 查看历史小票记录</button>
+    </div>
+
+    <p class="footer-note" id="homeFoot"></p>
+  </section>
+
+  <!-- 答题页 -->
+  <section class="screen" id="scr-quiz">
+    <div class="quiz-head">
+      <div class="qprog-row">
+        <span class="qprog-text"><span id="qnow">01</span><small> / 15</small></span>
+        <span class="qhint" id="qhint"></span>
+      </div>
+      <div class="progress"><div id="progbar"></div></div>
+    </div>
+    <div class="card">
+      <div class="qcard" id="qcard">
+        <span class="q-num-tag" id="qtag"></span>
+        <div class="qtitle" id="qtitle"></div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-ghost" id="btnPrev" type="button">← 上一题</button>
+        <span class="nav-tip" id="navTip"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section class="screen" id="scr-result">
+    <div class="share-banner" id="shareBanner">
+      <p id="shareBannerText"></p>
+      <button class="btn-join" id="btnJoin" type="button">✨ 我也要测测我是哪一款</button>
+    </div>
+
+    <div class="receipt-zone"><div class="receipt" id="receipt"></div></div>
+    <p class="screenshot-tip" id="shotTip"></p>
+
+    <div class="actions" id="actions">
+      <button class="btn-act primary" id="btnCopyShort" type="button"></button>
+      <button class="btn-act" id="btnCopyLong" type="button"></button>
+      <button class="btn-act" id="btnCopyLink" type="button"></button>
+      <div class="act-row">
+        <button class="btn-act" id="btnSave" type="button"></button>
+        <button class="btn-act" id="btnAgain" type="button"></button>
+      </div>
+    </div>
+
+    <p class="footer-note" id="resultFoot"></p>
+  </section>
+</div>
+
+<!-- 单品图鉴弹窗 -->
+<div class="modal-mask" id="itemModal">
+  <div class="modal">
+    <span class="m-emoji" id="imEmoji"></span>
+    <h3 id="imName" style="text-align:center;"></h3>
+    <div class="m-kw" id="imKw"></div>
+    <p class="m-sec"><b id="imLoveT"></b><br><span id="imLove"></span></p>
+    <p class="m-sec"><b id="imMbtiT"></b><br><span id="imMbti"></span></p>
+    <p class="m-sec"><b id="imPairT"></b><br><span id="imPair"></span></p>
+    <button class="modal-close" data-close="itemModal" type="button" id="imClose">知道啦</button>
+  </div>
+</div>
+
+<!-- 历史记录弹窗 -->
+<div class="modal-mask" id="histModal">
+  <div class="modal">
+    <h3 style="text-align:center;" id="histTitle">🗂 历史小票记录</h3>
+    <div id="histList"></div>
+    <button class="btn-danger" id="btnClearHist" type="button">🧹 清空全部记录</button>
+    <button class="modal-close" data-close="histModal" type="button" id="histClose">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* ========== 语言 ========== */
+var LANG_KEY="love24h_lang";
+var lang="zh";
+
+var UI={
+zh:{
+  homeTitle:"凌晨两点<br>爱情便利店",
+  homeSub:"—— 货架成分鉴定 ——<br>测测你在亲密关系里，<br>是货架上的哪一款 <em>限定单品</em>？ ✨",
+  nickLabel:"🧾 输入你的昵称 / 代号（选填，将印在专属小票上）",
+  nickPh:"比如：Nora、深夜关东煮爱好者…",
+  shelfTitle:"🍓 便利店货架图鉴 · 全部 18 款单品",
+  shelfTip:"💡 点击任意单品，可提前查看它的恋爱底色与 MBTI 偏向",
+  btnStart:"🚪 推开便利店玻璃门 · 开始测试",
+  btnHistory:"🗂 查看历史小票记录",
+  homeFoot:"🌙 本店只在深夜营业 · 15 道情境小题 · 约 3 分钟<br>测试结果仅供娱乐参考，愿你被温柔以待 💗",
+  btnPrev:"← 上一题",
+  navTip:"点选后自动进入下一题",
+  navTipLast:"这是最后一题啦 ✨",
+  printing:"店员正在为你打印专属小票…",
+  qTag:function(n,tag){return "第 "+n+" 题 · "+tag;},
+  shotTip:'📱 可直接<b>长按截图保存</b>这张小票，发给微信好友对答案～',
+  btnCopyShort:"💬 复制发给好友 / 群聊文案",
+  btnCopyLong:"🧾 复制完整小票长文（适合朋友圈）",
+  btnCopyLink:"🔗 复制专属分享链接（点开直接看我的结果）",
+  btnSave:"💾 保存至本地记录",
+  btnSaveDone:"✅ 已保存至本地记录",
+  btnAgain:"🔄 再测一次",
+  btnJoin:"✨ 我也要测测我是哪一款",
+  resultFoot:"🏪 感谢光临凌晨两点爱情便利店<br>欢迎下次深夜再来 · 结果仅供娱乐参考 ✨",
+  banner:function(n){return "这是 <b>"+n+"</b> 的深夜便利店小票 🧾<br>看看你们是不是同款？";},
+  rpSold:"售出时间：",rpClerk:"收银员：小爱",rpCustomer:"顾客：",rpOrder:"单据编号：#",
+  guest:"深夜旅人",
+  rpTop1:"🥇 主推单品 TOP 1",rpLimited:"＊ 限 定 单 品 ＊",
+  rpSub:"🥈 隐藏副单品 · 灵魂另一面",rpDims:"🧾 成分配料表",
+  rpLove:"💗 恋爱底色解读",rpPair:"🍱 最佳搭配套餐",
+  leaning:"🧠 偏向 ",
+  pairNamed:function(p,short){return "<b>"+p+"</b><br>—— 即货架上的【"+short+"】，你们注定要在同一个购物篮里相遇 🧺";},
+  pairPlain:function(p,short){return "<b>"+p+"</b><br>—— 一口"+short+"，一口这个搭配，刚刚好 💫";},
+  loveCombo:function(subShort,subLove){return "<br><br>而藏在灵魂另一面的【"+subShort+"】提醒你："+subLove;},
+  rpFoot:"＊ 本小票由凌晨两点爱情便利店出具 ＊<br>＊ 情感成分仅供娱乐参考，真心不保质但保鲜 ＊<br>— 谢谢光临，欢迎下次深夜再来 —",
+  dims:["慢热细腻度","直球坦荡度","清醒边界感","浪漫氛围感"],
+  imLove:"💗 恋爱底色",imMbti:"🧠 MBTI 偏向参考",imPair:"🍱 最佳搭配",
+  mbtiNote:"（仅供参考，不代表真实人格类型）",imClose:"知道啦",
+  histTitle:"🗂 历史小票记录",histEmpty:"🧾 小票夹还是空的<br>快去测出你的限定单品吧～",
+  histCleared:"🧹 已清空，小票夹空空如也",btnClear:"🧹 清空全部记录",histClose:"关闭",
+  histSub:"副单品：",histView:"查看 ›",
+  confirmClear:"确定要清空全部历史小票吗？清空后无法恢复哦。",
+  toastShort:"已复制，快去微信粘贴发给好友吧～",
+  toastLong:"完整小票已复制，发朋友圈正合适 🧾",
+  toastLink:"链接已复制，好友点开就能看你的小票 🔗",
+  toastSave:"已存入小票夹，随时可回顾 💾",
+  toastFail:"复制失败，请长按文字手动复制哦",
+  shareShort:function(name,mbti,pair){return "刚在凌晨两点爱情便利店测出我是【"+name+"】，偏向 "+mbti+"，最佳搭配是"+pair+"。你测出来会是货架上的哪一款呀？🏪✨";},
+  shareLong:function(d){
+    var L=[];
+    L.push("🏪 凌晨两点爱情便利店 · 专属小票");
+    L.push("————————————————");
+    L.push("售出时间："+d.time);
+    L.push("顾客："+d.who);
+    L.push("条形码："+d.code);
+    L.push("————————————————");
+    L.push("🥇 主推单品 TOP 1");
+    L.push(d.mEmoji+" "+d.mName);
+    L.push("关键词："+d.mKw);
+    L.push("MBTI 偏向参考："+d.mMbti);
+    L.push("");
+    L.push("🥈 隐藏副单品 · 灵魂另一面");
+    L.push(d.sEmoji+" "+d.sName);
+    L.push("关键词："+d.sKw);
+    L.push("MBTI 偏向参考："+d.sMbti);
+    L.push("————————————————");
+    L.push("🧾 成分配料表：");
+    for(var i=0;i<4;i++)L.push(d.dims[i]+"　"+d.bars[i]+" "+d.pcts[i]+"%");
+    L.push("————————————————");
+    L.push("💗 恋爱底色解读：");
+    L.push(d.mLove);
+    L.push("灵魂另一面的【"+d.sShort+"】："+d.sLove);
+    L.push("————————————————");
+    L.push("🍱 最佳搭配套餐：");
+    L.push(d.mPair);
+    L.push("————————————————");
+    L.push("你也来测测自己是货架上的哪一款限定单品吧 👇");
+    L.push(d.url);
+    L.push("（结果仅供娱乐参考 ✨）");
+    return L.join("\n");
+  }
+},
+en:{
+  homeTitle:"The 2 A.M.<br>Love Konbini",
+  homeSub:"— Shelf Ingredient Report —<br>Which limited-edition item on the shelf<br>are you <em>in love</em>? ✨",
+  nickLabel:"🧾 Your nickname / alias (optional — it gets printed on the receipt)",
+  nickPh:"e.g. Nora, midnight-oden lover…",
+  shelfTitle:"🍓 Shelf Guide · All 18 Items",
+  shelfTip:"💡 Tap any item to preview its love profile and MBTI leaning",
+  btnStart:"🚪 Push open the glass door · Start",
+  btnHistory:"🗂 View saved receipts",
+  homeFoot:"🌙 Open only at night · 15 scenario questions · about 3 minutes<br>For entertainment only — may you be treated gently 💗",
+  btnPrev:"← Back",
+  navTip:"Pick one to continue",
+  navTipLast:"This is the last one ✨",
+  printing:"The clerk is printing your receipt…",
+  qTag:function(n,tag){return "Q"+n+" · "+tag;},
+  shotTip:'📱 <b>Long-press to screenshot</b> this receipt and send it to your friends',
+  btnCopyShort:"💬 Copy short share text",
+  btnCopyLong:"🧾 Copy full receipt text",
+  btnCopyLink:"🔗 Copy my share link",
+  btnSave:"💾 Save to local history",
+  btnSaveDone:"✅ Saved to history",
+  btnAgain:"🔄 Take it again",
+  btnJoin:"✨ Let me find my own item",
+  resultFoot:"🏪 Thanks for visiting the 2 A.M. Love Konbini<br>Come back late again · For entertainment only ✨",
+  banner:function(n){return "This is <b>"+n+"</b>'s late-night konbini receipt 🧾<br>Are you two the same item?"},
+  rpSold:"Sold at: ",rpClerk:"Clerk: Ai",rpCustomer:"Customer: ",rpOrder:"Order No. #",
+  guest:"Night Wanderer",
+  rpTop1:"🥇 TOP PICK No.1",rpLimited:"＊ LIMITED EDITION ＊",
+  rpSub:"🥈 Hidden Second · Your Other Side",rpDims:"🧾 Ingredient List",
+  rpLove:"💗 Love Profile",rpPair:"🍱 Best Pairing",
+  leaning:"🧠 leans ",
+  pairNamed:function(p,short){return "<b>"+p+"</b><br>— that is 【"+short+"】 on the shelf. You two are meant to meet in the same basket 🧺";},
+  pairPlain:function(p,short){return "<b>"+p+"</b><br>— a bite of "+short+", a sip of this. Just right 💫";},
+  loveCombo:function(subShort,subLove){return "<br><br>And 【"+subShort+"】, hidden on your other side, reminds you: "+subLove;},
+  rpFoot:"＊ Issued by the 2 A.M. Love Konbini ＊<br>＊ For entertainment only — sincerity never expires ＊<br>— Thank you, come back late again —",
+  dims:["Slow-burn Sensitivity","Straightforward Candor","Clear-headed Boundaries","Romantic Atmosphere"],
+  imLove:"💗 Love Profile",imMbti:"🧠 MBTI Leaning",imPair:"🍱 Best Pairing",
+  mbtiNote:"(reference only — not a real personality assessment)",imClose:"Got it",
+  histTitle:"🗂 Saved Receipts",histEmpty:"🧾 Your receipt folder is still empty<br>Go find your limited-edition item~",
+  histCleared:"🧹 Cleared — nothing here",btnClear:"🧹 Clear all",histClose:"Close",
+  histSub:"Second: ",histView:"View ›",
+  confirmClear:"Clear all saved receipts? This cannot be undone.",
+  toastShort:"Copied — go paste it to your friends~",
+  toastLong:"Full receipt copied, ready to post 🧾",
+  toastLink:"Link copied — they'll see your receipt on open 🔗",
+  toastSave:"Saved to your receipt folder 💾",
+  toastFail:"Copy failed — please long-press and copy manually",
+  shareShort:function(name,mbti,pair){return "Just found out at the 2 A.M. Love Konbini that I'm the 【"+name+"】, leaning "+mbti+", and my perfect match is "+pair+". Which shelf item would you be? 🏪✨";},
+  shareLong:function(d){
+    var L=[];
+    L.push("🏪 The 2 A.M. Love Konbini · My Receipt");
+    L.push("————————————————");
+    L.push("Sold at: "+d.time);
+    L.push("Customer: "+d.who);
+    L.push("Barcode: "+d.code);
+    L.push("————————————————");
+    L.push("🥇 TOP PICK No.1");
+    L.push(d.mEmoji+" "+d.mName);
+    L.push("Keywords: "+d.mKw);
+    L.push("MBTI leaning: "+d.mMbti);
+    L.push("");
+    L.push("🥈 Hidden Second · Your Other Side");
+    L.push(d.sEmoji+" "+d.sName);
+    L.push("Keywords: "+d.sKw);
+    L.push("MBTI leaning: "+d.sMbti);
+    L.push("————————————————");
+    L.push("🧾 Ingredient list:");
+    for(var i=0;i<4;i++)L.push(d.dims[i]+"  "+d.bars[i]+" "+d.pcts[i]+"%");
+    L.push("————————————————");
+    L.push("💗 Love profile:");
+    L.push(d.mLove);
+    L.push("Your other side 【"+d.sShort+"】: "+d.sLove);
+    L.push("————————————————");
+    L.push("🍱 Best pairing:");
+    L.push(d.mPair);
+    L.push("————————————————");
+    L.push("Come find out which shelf item you are 👇");
+    L.push(d.url);
+    L.push("(For entertainment only ✨)");
+    return L.join("\n");
+  }
+}
+};
+function t(k){return UI[lang][k];}
+
+/* ========== 18 款单品（双语） ========== */
+var ITEMS=[
+{id:1,emoji:"🍜",mbti:"ENFP / ESTP",pairId:4,
+ zh:{short:"火鸡面",name:"双倍辣酱、吃完必灌半瓶冰水的火鸡面",kw:"热烈直球 · 后劲很足",love:"喜欢一个人时情绪来得直接，表达也坦荡，心里有劲儿，习惯把真实想法摆在台面上。",pair:"冰柜最上层的冰杨梅汁"},
+ en:{short:"Fire Noodles",name:"Double-sauce fire noodles — you'll chug half a bottle of ice water",kw:"Bold & direct · Long afterburn",love:"When you like someone, the feeling arrives loud and your words stay honest. There is real heat inside you, and you prefer putting your true thoughts on the table.",pair:"Iced bayberry juice from the top shelf of the fridge"}},
+{id:2,emoji:"🍳",mbti:"ISTJ / ESTJ",pairId:null,
+ zh:{short:"流心煎蛋",name:"边边焦脆、一戳就爆浆的流心煎蛋",kw:"嘴硬心软 · 精准护短",love:"外层带着一点利落和烟火气，最柔软的部分只留给熟人，在意的人遇到麻烦时往往很上心。",pair:"刚出锅的绵软白米饭"},
+ en:{short:"Runny Egg",name:"Crisp-edged fried egg that bursts the moment you poke it",kw:"Tough shell · Soft heart · Fiercely loyal",love:"A little brisk and down-to-earth on the outside, with the softest part reserved for the people closest to you. When someone you care about is in trouble, you show up.",pair:"Freshly cooked, fluffy white rice"}},
+{id:3,emoji:"🥣",mbti:"ISFJ / INFJ",pairId:null,
+ zh:{short:"黑芝麻汤圆",name:"沉在碗底、咬开烫嘴的黑芝麻汤圆",kw:"慢热闷骚 · 死心塌地",love:"平时安静内敛、不太张扬，一旦投入感情就很有韧性，认定一个人后往往很长情。",pair:"清甜不腻的桂花酒酿"},
+ en:{short:"Sesame Balls",name:"Black sesame tangyuan sunken at the bottom of the bowl — hot when you bite in",kw:"Slow to warm · Devoted once in",love:"Quiet and unassuming most of the time, but remarkably resilient once your feelings are involved. After you choose someone, you tend to stay a long while.",pair:"Gently sweet osmanthus rice wine"}},
+{id:4,emoji:"🍹",mbti:"INTJ / ISTP",pairId:1,
+ zh:{short:"冰杨梅汁",name:"冰柜最上层、专治各种上头的冰杨梅汁",kw:"人间清醒 · 带点小脾气",love:"感情里能保持一份清爽的理智，不会轻易迷失，遇事有自己的底线和分寸。",pair:"双倍辣酱、吃完必灌半瓶冰水的火鸡面"},
+ en:{short:"Bayberry Juice",name:"Top-shelf iced bayberry juice — the cure for every overheated heart",kw:"Clear-headed · A little temper",love:"You keep a cool, refreshing rationality in love and don't lose yourself easily. When things happen, you know your lines and your measure.",pair:"Double-sauce fire noodles — you'll chug half a bottle of ice water"}},
+{id:5,emoji:"🍫",mbti:"ENTJ / INTJ",pairId:null,
+ zh:{short:"85%黑巧",name:"货架C位但标价很贵的85%黑巧",kw:"宁缺毋滥 · 慕强体质",love:"对关系品质和契合度比较讲究，不轻易凑合，前期显得克制沉稳，熟络后会展现出很强的靠谱感。",pair:"冷藏柜里的精品冷萃美式"},
+ en:{short:"Dark Chocolate",name:"85% dark chocolate at center shelf — proudly priced",kw:"Nothing if not selective · Drawn to strength",love:"You care about the quality and fit of a relationship and won't settle easily. Reserved and steady at first, deeply dependable once people know you.",pair:"Premium cold brew from the chilled case"}},
+{id:6,emoji:"🍡",mbti:"INFJ / ISFP",pairId:null,
+ zh:{short:"巧克力大福",name:"外皮糯叽叽、内馅藏着浓巧的巧克力大福",kw:"表面软萌 · 心里有数",love:"看起来温和好相处，其实心里很清楚自己要什么，既有柔软的依赖感，也有稳住阵脚的底气。",pair:"微苦回甘的日式焙茶"},
+ en:{short:"Choco Daifuku",name:"Chocolate daifuku — soft mochi skin hiding rich chocolate inside",kw:"Soft outside · Clear-minded within",love:"You look gentle and easygoing, yet you know exactly what you want. There is a soft wish to lean on someone, and the steadiness to hold your ground.",pair:"Japanese roasted tea — bitter first, sweet in return"}},
+{id:7,emoji:"🍮",mbti:"INFP / ISFP",pairId:null,
+ zh:{short:"焦糖布丁",name:"贴着“临期半价”黄标的焦糖布丁",kw:"敏感多想 · 总想先撤",love:"感受力比较细腻，在乎的时候容易多想，察觉到气氛变化时，有时会选择先退一步保持体面。",pair:"货架第一排的原味苏打饼干"},
+ en:{short:"Caramel Pudding",name:"Caramel pudding wearing a 'near-expiry, half price' yellow sticker",kw:"Sensitive · First to step back",love:"Your feelings run fine-grained. When you care, you overthink a little, and when the air changes you sometimes step back first to keep your dignity.",pair:"Plain soda crackers on the front row of the shelf"}},
+{id:8,emoji:"🍢",mbti:"ISFJ / INFP",pairId:null,
+ zh:{short:"关东煮萝卜",name:"在汤锅里泡了六小时的关东煮萝卜",kw:"长期主义 · 越煮越入味",love:"属于越相处越有味道的类型，不急于表现，能安静地接住对方的情绪，陪伴感很稳。",pair:"限量发售的跳跳糖巧克力"},
+ en:{short:"Oden Radish",name:"Oden radish that has been simmering in the pot for six hours",kw:"Long-termist · Richer with time",love:"The kind of person who gets better the longer you know them. Never in a hurry to perform, you quietly hold space for others' feelings — very steady company.",pair:"Limited-edition popping candy chocolate"}},
+{id:9,emoji:"🍙",mbti:"ISFP / INTP",pairId:null,
+ zh:{short:"芝士饭团",name:"刚从冷柜拿出来、硬邦邦的芝士饭团",kw:"超级慢热 · 熟了就粘人",love:"刚开始接触时比较客气、慢热，需要一点时间适应，真正熟起来之后会变得很亲近、很愿意分享日常。",pair:"24小时恒温待机的热可可"},
+ en:{short:"Cheese Rice Ball",name:"Cheese rice ball straight from the cooler — hard as a rock",kw:"Very slow to warm · Clingy once close",love:"Polite and reserved at first, needing a little time to adjust. Once truly close, you become warm, affectionate and eager to share your everyday.",pair:"Hot cocoa on standby at constant temperature, 24 hours"}},
+{id:10,emoji:"🌸",mbti:"ENFP / INFP",pairId:null,
+ zh:{short:"樱花气泡酒",name:"季节限定、喝半瓶就微醺的樱花气泡酒",kw:"浪漫上头 · 看重感觉",love:"很容易被氛围、瞬间的心动和美好细节打动，喜欢新鲜浪漫的感觉，日常平淡时更需要一点仪式感。",pair:"深夜现烤的黄油可颂"},
+ en:{short:"Sakura Sparkling",name:"Seasonal sakura sparkling wine — half a bottle and you're tipsy",kw:"Romantic · Feeling-driven",love:"Easily moved by atmosphere, sudden flutters and lovely details. You love fresh, romantic feeling, and plain days need a little ceremony.",pair:"Butter croissant baked late at night"}},
+{id:11,emoji:"🌿",mbti:"ENTP / ENFJ",pairId:null,
+ zh:{short:"薄荷口香糖",name:"收银台顺手拿的薄荷无糖口香糖",kw:"社交面具 · 极难交心",love:"社交状态轻松自然，善于沟通和照顾场面，显得很随和，但真正愿意敞开心扉的对象其实很少。",pair:"深夜书店角落的挂耳咖啡"},
+ en:{short:"Mint Gum",name:"Sugar-free mint gum grabbed casually at the checkout counter",kw:"Social ease · Hard to truly open up",love:"Relaxed and natural in company, good at talking and taking care of the room — yet the people you truly open your heart to are very few.",pair:"Drip-bag coffee in the corner of a late-night bookstore"}},
+{id:12,emoji:"🥟",mbti:"ESFJ / ESTJ",pairId:null,
+ zh:{short:"鲜肉包",name:"凌晨两点刚出笼、还在冒热气的鲜肉包",kw:"坦荡直白 · 绝不冷战",love:"沟通风格直接实在，喜欢把话说开，不太擅长绕弯子，相处时更倾向于坦诚交流而不是闷着。",pair:"货架C位的冰镇维他柠檬茶"},
+ en:{short:"Steamed Bun",name:"Fresh meat bun just out of the steamer at 2 A.M., still steaming",kw:"Open & plain · Never the cold-war type",love:"You speak directly and honestly, like laying things out and aren't good at beating around the bush. Frank conversation over sitting in silence.",pair:"Ice-cold lemon tea at center shelf"}},
+{id:13,emoji:"🍝",mbti:"ISFJ / ESFJ",pairId:4,
+ zh:{short:"奶油培根意面",name:"刚拌好、生怕坨掉的奶油培根意面",kw:"习惯迁就 · 怕冷场星人",love:"在意相处氛围，习惯先顾及对方的感受和节奏，希望彼此之间温和顺畅，很少主动制造摩擦。",pair:"冰柜最上层、专治各种上头的冰杨梅汁"},
+ en:{short:"Bacon Pasta",name:"Creamy bacon pasta, freshly tossed — terrified of it clumping",kw:"Accommodating · Fears awkward silence",love:"You care about the atmosphere and tend to put the other person's feelings and pace first, hoping things stay gentle and smooth, rarely starting friction.",pair:"Top-shelf iced bayberry juice — the cure for every overheated heart"}},
+{id:14,emoji:"🥛",mbti:"INFJ / ISFJ",pairId:null,
+ zh:{short:"养乐多五连排",name:"躲在冰柜最角落、五连排的养乐多",kw:"细水长流 · 低调陪伴",love:"存在感温和不抢镜，习惯用细小、持续的关心去陪伴人，时间长了会让人觉得很安心。",pair:"脆香夹心的威化饼干"},
+ en:{short:"Yakult 5-pack",name:"Five-pack of Yakult hiding in the farthest corner of the fridge",kw:"Slow and steady · Quiet companionship",love:"A gentle presence that never steals the spotlight. You care in small, continuing ways, and over time that becomes deeply reassuring.",pair:"Crisp cream-filled wafer biscuits"}},
+{id:15,emoji:"🌭",mbti:"ISTJ / ESTP",pairId:2,
+ zh:{short:"囤货火腿肠",name:"货架最底层、十根一袋的囤货火腿肠",kw:"务实靠谱 · 关键顶上",love:"偏重实际行动，不爱说太多花哨的话，遇到具体事情或需要帮忙的时候，往往能踏实地顶上去。",pair:"边边焦脆、一戳就爆浆的流心煎蛋"},
+ en:{short:"Sausage 10-pack",name:"Bottom-shelf ten-pack of sausages, bought for stocking up",kw:"Practical · Shows up when it counts",love:"You lean toward action rather than fancy words. When something concrete needs doing or help is needed, you steadily step up.",pair:"Crisp-edged fried egg that bursts the moment you poke it"}},
+{id:16,emoji:"🥤",mbti:"ENTP / ESFP",pairId:null,
+ zh:{short:"冰镇荔枝汁",name:"贩卖机“哐当”掉出来的冰镇荔枝汁",kw:"意外宝藏 · 快乐源泉",love:"平时节奏舒缓，偶尔冒出一点小惊喜和幽默感，在疲惫或闷热的时刻能带来轻松的调剂。",pair:"酥脆咸香的椒盐饼干"},
+ en:{short:"Lychee Juice",name:"Iced lychee juice that clunks out of the vending machine",kw:"Unexpected treasure · Source of joy",love:"Easy-paced most of the time, with little surprises and humor popping out now and then — a light relief in tired or muggy moments.",pair:"Crispy, savory pepper-salt crackers"}},
+{id:17,emoji:"🍬",mbti:"ENFP / ENTP",pairId:null,
+ zh:{short:"联名盲盒糖",name:"拆开前永远不知道什么味的联名盲盒糖",kw:"好奇心强 · 新鲜感驱动",love:"对未知和有趣的事物保持好奇，喜欢一起尝试新体验，偏爱有变化、有探索空间的关系。",pair:"情绪稳定的经典原味薯片"},
+ en:{short:"Mystery Candy",name:"Collab mystery-box candy — you never know the flavor before opening",kw:"Curious · Driven by novelty",love:"You stay curious about the unknown and the interesting, love trying new experiences together, and prefer relationships with room to explore.",pair:"Emotionally stable classic plain potato chips"}},
+{id:18,emoji:"🍥",mbti:"INTP / ISTP",pairId:null,
+ zh:{short:"魔芋丝",name:"关东煮里零卡轻盈、怎么煮都不烂的魔芋丝",kw:"边界清晰 · 相处不累",love:"懂得分寸和留白，尊重彼此的独立空间，相处起来轻松自在，不容易给人带来压力。",pair:"暖胃清甜的冬瓜排骨汤"},
+ en:{short:"Konjac Threads",name:"Zero-cal konjac threads in the oden — never fall apart however long they cook",kw:"Clear boundaries · Easy to be with",love:"You understand measure and white space, respect each other's independence, and being together feels light and free of pressure.",pair:"Warming, gently sweet winter melon and pork rib soup"}}
+];
+function itemById(id){for(var i=0;i<ITEMS.length;i++){if(ITEMS[i].id===id)return ITEMS[i];}return null;}
+function F(it,key){return it[lang][key];}
+
+/* ========== 15 道题（双语） ========== */
+var QS=[
+{tag:{zh:"深夜购物习惯",en:"Late-night shopping"},
+ t:{zh:"凌晨两点，你推开便利店的门。第一站，你会先奔向哪里？",en:"It's 2 A.M. and you push open the konbini door. Where do you head first?"},opts:[
+ {x:{zh:"直奔辣味区，火鸡面、辣味零食，深夜就要来点带劲的",en:"Straight to the spicy aisle — fire noodles, chili snacks. Late nights need a kick"},i:{1:3,16:2,12:1},d:[0,3,0,1]},
+ {x:{zh:"去冷柜看看有没有季节限定的新饮料，樱花气泡水、新包装果汁都想试试",en:"To the cold case for seasonal new drinks — sakura sparkling water, new-look juices"},i:{10:3,17:2,16:1},d:[0,1,0,3]},
+ {x:{zh:"在关东煮锅前站定，慢慢挑一块萝卜和一份魔芋丝，看热气往上冒",en:"Stop at the oden pot, slowly pick a radish and some konjac, watching the steam rise"},i:{8:3,18:2,3:1},d:[3,0,1,0]},
+ {x:{zh:"熟门熟路：饭团＋火腿肠＋一瓶水，拿完就结账，三分钟搞定",en:"Muscle memory: rice ball + sausage + a bottle of water, pay, done in three minutes"},i:{15:3,9:2,2:1},d:[1,2,2,0]}]},
+{tag:{zh:"深夜购物习惯",en:"Late-night shopping"},
+ t:{zh:"新品货架前，你的习惯更接近哪一种？",en:"In front of the new-arrivals shelf, which habit is more you?"},opts:[
+ {x:{zh:"联名款、盲盒、新口味？有意思，先买一个试试再说",en:"Collabs, blind boxes, new flavors? Fun — buy one first, think later"},i:{17:3,16:2,10:1},d:[0,1,0,3]},
+ {x:{zh:"先翻到背面看配料表和价格，值才下手",en:"Flip it over first to check the ingredients and price; only worth-it things get bought"},i:{5:3,4:2,18:1},d:[0,0,3,0]},
+ {x:{zh:"不太被新品吸引，还是买自己常吃的那几样",en:"New things don't pull me much — I still buy the same few favorites"},i:{8:3,3:2,14:1},d:[3,0,0,0]},
+ {x:{zh:"看看最近大家都在买什么、网上讨论度高不高，跟着热门走不容易出错",en:"Check what everyone's buying and what's trending online — following the crowd rarely goes wrong"},i:{11:3,16:2,10:1},d:[0,2,1,2]}]},
+{tag:{zh:"深夜购物习惯",en:"Late-night shopping"},
+ t:{zh:"结账时，收银员顺口说：“再加两元可以换购一块炸鸡。”你会——",en:"At checkout the clerk says: \"Two dollars more and you can add a piece of fried chicken.\" You—"},opts:[
+ {x:{zh:"“好呀！”当场答应，开心最重要，两块钱不算什么",en:"\"Sure!\" Agree on the spot — happiness first, two dollars is nothing"},i:{12:3,1:2,16:1},d:[0,3,0,0]},
+ {x:{zh:"笑着摆摆手，今晚要买什么心里早有清单了",en:"Smile and wave it off — tonight's list was settled long ago"},i:{18:3,4:2,5:1},d:[0,0,3,0]},
+ {x:{zh:"犹豫三秒……收银员太热情的话，会有点不好意思拒绝",en:"Hesitate three seconds… if the clerk is too warm, refusing feels awkward"},i:{13:3,7:2,6:1},d:[2,1,0,0]},
+ {x:{zh:"反问一句“炸鸡是新出锅的吗？”，要换就换品质好的",en:"Ask back: \"Is it fresh out of the fryer?\" If I'm trading up, it'd better be good"},i:{2:3,15:2,12:1},d:[0,2,2,0]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"偷偷喜欢一个人的时候，你的状态更接近——",en:"When you're secretly into someone, you're more like—"},opts:[
+ {x:{zh:"完全藏不住，消息和眼神都在说“想见你”",en:"Impossible to hide — every message and glance says \"I want to see you\""},i:{1:3,12:2,10:2},d:[0,3,0,1]},
+ {x:{zh:"先安静观察一阵子，用小细节慢慢释放信号",en:"Watch quietly for a while first, releasing signals through small details"},i:{3:3,9:2,14:1},d:[3,0,1,0]},
+ {x:{zh:"表面不动声色，心里已经把合不合适评估了一轮",en:"Poker face outside; inside you've already run one round of compatibility checks"},i:{5:3,6:2,4:1},d:[1,0,3,0]},
+ {x:{zh:"制造几次“偶遇”，把相处安排得舒服又有新鲜感",en:"Stage a few \"coincidences\" and arrange time together that feels comfy and fresh"},i:{10:3,17:2,11:1},d:[0,1,0,3]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"对方半天没回消息，你此刻的内心戏是——",en:"They haven't replied for hours. Your inner monologue right now—"},opts:[
+ {x:{zh:"直接打个电话过去，有话当场说，不憋着",en:"Just call — say it right then, don't bottle it up"},i:{12:3,1:2},d:[0,3,0,0]},
+ {x:{zh:"反复看手机，把今天说过的话默默复盘好几遍",en:"Check the phone over and over, silently replaying everything you said today"},i:{7:3,3:2,13:1},d:[3,0,0,1]},
+ {x:{zh:"放下手机该干嘛干嘛，想回的时候自然会回",en:"Put the phone down and get on with life — they'll reply when they want to"},i:{18:3,4:2,16:1},d:[0,0,3,0]},
+ {x:{zh:"先发一个搞笑表情包活跃一下，最怕空气突然安静",en:"Send a funny sticker first to lighten things — you dread the air going quiet"},i:{16:3,11:2,13:2},d:[0,2,0,2]}]},
+{tag:{zh:"独处细节",en:"Alone-time details"},
+ t:{zh:"深夜独处时，你觉得最舒服的打开方式是——",en:"Alone late at night, the way you feel most comfortable is—"},opts:[
+ {x:{zh:"给自己做份宵夜，流心煎蛋盖饭，烟火气拉满",en:"Make yourself a midnight snack — runny fried egg over rice, maximum homey warmth"},i:{2:3,8:2,15:1},d:[2,0,0,2]},
+ {x:{zh:"裹着毯子刷老剧，手边一定要有自己最爱的那款饮料",en:"Wrapped in a blanket rewatching an old show, favorite drink within reach"},i:{3:3,9:2,14:2},d:[3,0,0,0]},
+ {x:{zh:"处理点正事或做规划，独处是自我升级的黄金时间",en:"Handle something serious or make plans — alone time is golden self-upgrade time"},i:{5:3,4:2,18:2},d:[0,0,3,0]},
+ {x:{zh:"突然想出门走走，去楼下便利店买罐小酒，今晚值得一点仪式感",en:"Suddenly want to step out; buy a small bottle at the store downstairs. Tonight deserves ceremony"},i:{10:3,17:2,16:2},d:[0,1,0,3]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"和重要的人闹了点小矛盾，你一般会——",en:"After a small spat with someone important, you usually—"},opts:[
+ {x:{zh:"当天把话说开，绝不带着情绪过夜冷战",en:"Talk it out the same day; never carry feelings into a cold-war night"},i:{12:3,1:2,2:1},d:[0,3,0,0]},
+ {x:{zh:"先自己安静消化，情绪过了再若无其事地和好",en:"Digest it quietly alone first, then make up as if nothing happened"},i:{3:3,7:2,9:2},d:[3,0,0,0]},
+ {x:{zh:"冷静分析问题本身，把事情和边界都理清楚",en:"Calmly analyze the issue itself, getting both the facts and the boundaries clear"},i:{4:3,18:2,5:2},d:[0,0,3,0]},
+ {x:{zh:"悄悄递上对方爱吃的甜品，用一个小小的仪式感和解",en:"Quietly hand over their favorite dessert and make peace with a tiny ritual"},i:{6:3,10:2,14:2},d:[2,0,0,2]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"好朋友深夜找你倾诉烦恼，你会——",en:"A close friend reaches out late at night to vent. You—"},opts:[
+ {x:{zh:"陪TA一起吐槽，情绪就是要痛快地释放出来",en:"Vent along with them — emotions deserve a good, full release"},i:{1:3,12:2,16:1},d:[0,3,0,1]},
+ {x:{zh:"安静听完，适时递上温水和纸巾，陪伴比建议重要",en:"Listen quietly, hand over warm water and tissues at the right moment; company beats advice"},i:{14:3,8:2,3:2},d:[3,0,0,0]},
+ {x:{zh:"听完帮TA把局面梳理一遍，给几条实在的建议",en:"After listening, help them sort out the situation and offer a few solid suggestions"},i:{5:3,4:2,18:2},d:[0,0,3,0]},
+ {x:{zh:"拉TA去楼下便利店，一人一支冰淇淋，甜甜什么都能治愈",en:"Drag them to the konbini downstairs, one ice cream each — something sweet can heal anything"},i:{16:3,6:2,10:2},d:[0,2,0,2]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"快到纪念日了，你的准备风格是——",en:"An anniversary is coming. Your preparation style is—"},opts:[
+ {x:{zh:"直接问“最近想要什么？”，实用的礼物最实在",en:"Just ask \"What have you been wanting lately?\" — practical gifts are the realest"},i:{15:3,12:2,2:1},d:[0,3,1,0]},
+ {x:{zh:"悄悄准备小惊喜，就爱看对方被感动到的样子",en:"Quietly prepare a little surprise — you love seeing them moved"},i:{6:3,14:2,3:1},d:[2,0,0,2]},
+ {x:{zh:"提前订好品质在线的餐厅和礼物，质感不能将就",en:"Book a quality restaurant and gift ahead of time; standards can't be compromised"},i:{5:3,4:2,11:1},d:[0,0,2,2]},
+ {x:{zh:"手写卡片＋限定甜品＋深夜的小烟花，氛围感一样都不能少",en:"Handwritten card + limited dessert + tiny late-night sparklers; atmosphere is non-negotiable"},i:{10:3,17:2,7:1},d:[0,0,0,3]}]},
+{tag:{zh:"独处细节",en:"Alone-time details"},
+ t:{zh:"面对刚认识的新朋友，你通常需要多久才能熟络起来？",en:"With new friends you've just met, how long until you really warm up?"},opts:[
+ {x:{zh:"自来熟，当天就能聊得火热",en:"Instantly familiar — chatting like old friends the same day"},i:{11:3,1:2,16:2},d:[0,3,0,0]},
+ {x:{zh:"需要相处很多次，一点一点熟起来",en:"It takes many hangouts, warming up little by little"},i:{9:3,3:3,8:2},d:[3,0,0,0]},
+ {x:{zh:"能正常社交，但真正走进我内心圈子的人很少",en:"I can socialize normally, but very few people truly enter my inner circle"},i:{5:3,11:2,4:2},d:[0,0,3,0]},
+ {x:{zh:"看眼缘和氛围，气氛对了进度就会很快",en:"Depends on chemistry and vibe — when the mood is right, things move fast"},i:{17:3,10:2,16:2},d:[0,1,0,3]}]},
+{tag:{zh:"深夜购物习惯",en:"Late-night shopping"},
+ t:{zh:"看到贴着“临期半价”黄标的商品，你的第一反应是——",en:"You see a product with a 'near-expiry, half price' yellow sticker. Your first reaction—"},opts:[
+ {x:{zh:"像捡到小宝藏，半价的东西哪怕临期也很香",en:"Like finding a little treasure — half price is great even near the date"},i:{7:3,16:2,9:1},d:[2,0,0,2]},
+ {x:{zh:"先认真看保质期，确定能吃完再买，不浪费",en:"Check the expiry date carefully first; buy only if I can finish it. No waste"},i:{15:3,5:2,2:2},d:[0,1,2,0]},
+ {x:{zh:"没什么波动，只买计划内要买的东西",en:"Unmoved — I only buy what's on my plan"},i:{4:3,18:2,3:1},d:[0,0,3,0]},
+ {x:{zh:"会顺手多买一份，留给心里惦记的那个人",en:"I'll quietly grab an extra one for the person I've been thinking about"},i:{14:3,13:2,2:1},d:[3,0,0,1]}]},
+{tag:{zh:"独处细节",en:"Alone-time details"},
+ t:{zh:"朋友聚会上，你更接近哪种角色？",en:"At a gathering with friends, which role is more you?"},opts:[
+ {x:{zh:"气氛担当，自然而然就成为大家的焦点",en:"The atmosphere maker — naturally drifting into the spotlight"},i:{1:3,16:2,10:1},d:[0,3,0,1]},
+ {x:{zh:"默默张罗的那个：倒水、点单、递纸巾，照顾全场",en:"The quiet organizer: pouring water, ordering, passing tissues, looking after everyone"},i:{13:3,2:2,14:2},d:[3,0,0,0]},
+ {x:{zh:"坐在角落观察，偶尔说一句话但句句在点子上",en:"Sitting in the corner observing, speaking rarely but every line lands"},i:{18:3,4:2,5:2},d:[0,0,3,0]},
+ {x:{zh:"跟谁都能聊两句，不过真正的心里话会留在家里",en:"Able to chat with anyone, though the real heart-to-hearts stay at home"},i:{11:3,17:2,6:2},d:[0,2,2,0]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"你理想中的告白场景，是——",en:"Your ideal confession scene is—"},opts:[
+ {x:{zh:"当面说，清清楚楚、大大方方一句“我喜欢你”",en:"Said face to face — one clear, unhedged \"I like you\""},i:{1:3,12:3,2:1},d:[0,3,0,0]},
+ {x:{zh:"写在小卡片上，或精心编辑一条长消息，字句反复斟酌",en:"Written on a small card, or one carefully edited long message, every word weighed"},i:{3:3,7:2,9:1},d:[3,0,0,1]},
+ {x:{zh:"先确认彼此的心意，算好成功率再正式出手",en:"Confirm mutual feelings first, calculate the odds, then make the official move"},i:{5:3,6:2,4:2},d:[0,0,3,0]},
+ {x:{zh:"晚风、气泡酒、昏黄路灯，在恰到好处的氛围里说出口",en:"Evening breeze, sparkling wine, amber streetlight — said out loud in just the right mood"},i:{10:3,17:2,16:1},d:[0,1,0,3]}]},
+{tag:{zh:"恋爱相处偏好",en:"Love & relationships"},
+ t:{zh:"关于恋人之间的“个人空间”，你更倾向于——",en:"About \"personal space\" between lovers, you lean toward—"},opts:[
+ {x:{zh:"希望无话不谈、彼此透明，不留小秘密",en:"Talking about everything, fully transparent, no little secrets kept"},i:{1:2,12:2,3:2},d:[0,3,0,1]},
+ {x:{zh:"就算在一起也要各有生活，给彼此留足空间",en:"Even together we keep our own lives, leaving each other plenty of room"},i:{18:3,4:2,5:2},d:[0,0,3,0]},
+ {x:{zh:"润物细无声地交融，慢慢记住彼此的小习惯",en:"Blending quietly like soft rain, slowly memorizing each other's little habits"},i:{14:3,8:3,13:1},d:[3,0,0,0]},
+ {x:{zh:"想黏人的时候整天黏着，想独处的时候也很享受……看状态",en:"Clingy all day when I feel like it, happily solitary when I don't… depends on my mood"},i:{6:3,9:2,7:1},d:[2,0,0,2]}]},
+{tag:{zh:"独处细节",en:"Alone-time details"},
+ t:{zh:"走出便利店，门铃“叮咚”响的那一瞬间，你心里想的是——",en:"Walking out as the door chime goes ding-dong, what's on your mind is—"},opts:[
+ {x:{zh:"今天也过得挺充实，明天继续加油",en:"Today was a good day too. Keep going tomorrow"},i:{2:3,15:2,12:1},d:[1,3,0,0]},
+ {x:{zh:"晚风好舒服，想就这样漫无目的地多走一会儿",en:"The night breeze feels great — I want to wander aimlessly a little longer"},i:{16:3,10:2,17:2},d:[0,0,0,3]},
+ {x:{zh:"快点回到自己的小窝，独处时光最舒服了",en:"Hurry back to my little nest — alone time is the comfiest"},i:{9:3,18:2,3:2},d:[3,0,1,0]},
+ {x:{zh:"下次要和那个人一起来，要一起买什么都想好了",en:"Next time I'll come with that person — I've already planned what we'll buy together"},i:{14:3,13:2,6:2},d:[2,0,0,2]}]}
+];
+
+var HINTS={
+zh:["🌙 店员说：慢慢选，不着急～","✨ 关东煮正在咕嘟咕嘟冒泡","🧊 冰柜的灯闪了一下，像在偷看你","🍙 饭团架悄悄补货中","🎐 门口的风铃轻轻响了","🍓 草莓牛奶还剩最后一瓶","🕯 深夜的便利店，只为你亮着灯","🧾 打印机已经预热好了","🍜 辣味区传来一阵香气","🥟 蒸笼里的包子刚出锅","🌸 限定货架今天上新了","🥤 贩卖机哐当掉下一罐惊喜","🍬 盲盒糖在向你招手","🍫 C位黑巧依然很贵","🌙 再选一题，小票就要打印好啦"],
+en:["🌙 Clerk says: take your time~","✨ The oden pot is bubbling away","🧊 The fridge light blinks, like it's peeking at you","🍙 Rice balls are being quietly restocked","🎐 The door chime just rang softly","🍓 One last bottle of strawberry milk left","🕯 This late-night store is lit just for you","🧾 The printer is already warmed up","🍜 Something spicy smells amazing","🥟 Fresh buns just left the steamer","🌸 The limited shelf got new stock today","🥤 The vending machine clunks out a surprise","🍬 The mystery candy is waving at you","🍫 Center-shelf dark chocolate is still expensive","🌙 One more pick and your receipt is ready"]
+};
+
+/* ========== 计分 ========== */
+var MAXD=(function(){var m=[0,0,0,0];QS.forEach(function(q){for(var d=0;d<4;d++){var mx=0;q.opts.forEach(function(o){if(o.d[d]>mx)mx=o.d[d];});m[d]+=mx;}});return m;})();
+function calcResult(answers,name){
+  var is={};ITEMS.forEach(function(it){is[it.id]=0;});
+  var ds=[0,0,0,0];
+  answers.forEach(function(a,qi){
+    if(a===null||a===undefined)return;
+    var o=QS[qi].opts[a];
+    for(var k in o.i){if(o.i.hasOwnProperty(k))is[k]+=o.i[k];}
+    for(var d=0;d<4;d++)ds[d]+=o.d[d];
+  });
+  var rank=ITEMS.map(function(it){return {id:it.id,s:is[it.id]};}).sort(function(a,b){return b.s-a.s||a.id-b.id;});
+  var dims=ds.map(function(v,i){var p=Math.round(v/Math.max(1,MAXD[i])*100);return Math.max(12,Math.min(98,p));});
+  return {item:rank[0].id,sub:rank[1].id,dims:dims,name:name||"",time:Date.now()};
+}
+
+/* ========== 状态 ========== */
+var S={answers:[],cur:0,name:"",result:null,shareMode:false,saved:false};
+function resetAnswers(){S.answers=[];for(var i=0;i<QS.length;i++)S.answers.push(null);}
+resetAnswers();
+var HIST_KEY="love24h_receipts_v1";
+
+function show(id){
+  ["scr-home","scr-quiz","scr-result"].forEach(function(s){$(s).classList.remove("active");});
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function escHTML(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+/* ========== 静态文案 ========== */
+function applyLang(){
+  document.documentElement.lang=(lang==="zh"?"zh-CN":"en");
+  document.body.classList.toggle("en",lang==="en");
+  $("langZh").classList.toggle("on",lang==="zh");
+  $("langEn").classList.toggle("on",lang==="en");
+  $("homeTitle").innerHTML=t("homeTitle");
+  $("homeSub").innerHTML=t("homeSub");
+  $("nickLabel").innerHTML=t("nickLabel");
+  $("nick").placeholder=t("nickPh");
+  $("shelfTitle").textContent=t("shelfTitle");
+  $("shelfTip").textContent=t("shelfTip");
+  $("btnStart").innerHTML=t("btnStart");
+  $("btnHistory").innerHTML=t("btnHistory");
+  $("homeFoot").innerHTML=t("homeFoot");
+  $("btnPrev").innerHTML=t("btnPrev");
+  $("printingText").textContent=t("printing");
+  $("shotTip").innerHTML=t("shotTip");
+  $("btnCopyShort").innerHTML=t("btnCopyShort");
+  $("btnCopyLong").innerHTML=t("btnCopyLong");
+  $("btnCopyLink").innerHTML=t("btnCopyLink");
+  $("btnAgain").innerHTML=t("btnAgain");
+  $("btnJoin").innerHTML=t("btnJoin");
+  $("resultFoot").innerHTML=t("resultFoot");
+  $("imLoveT").innerHTML=t("imLove");
+  $("imMbtiT").innerHTML=t("imMbti");
+  $("imPairT").innerHTML=t("imPair");
+  $("imClose").textContent=t("imClose");
+  $("histTitle").textContent=t("histTitle");
+  $("btnClearHist").textContent=t("btnClear");
+  $("histClose").textContent=t("histClose");
+  document.title=(lang==="zh")?"凌晨两点爱情便利店 · 货架成分鉴定":"The 2AM Love Konbini · Shelf Ingredient Report";
+  /* 刷新按钮保存态文字 */
+  if($("scr-result").classList.contains("active")){
+    var sv=$("btnSave");
+    sv.innerHTML=S.saved?t("btnSaveDone"):t("btnSave");
+    sv.style.display=S.shareMode?"none":"";
+  }
+  buildShelf();
+  if(openItemId!==null)openItemModal(openItemId);
+  if($("scr-quiz").classList.contains("active"))renderQuestion(false);
+  if($("scr-result").classList.contains("active")&&S.result)renderResult(S.result,S.shareMode);
+  if($("histModal").classList.contains("show"))renderHist();
+}
+function setLang(l,skipSave){
+  if(l!=="zh"&&l!=="en")return;
+  lang=l;
+  if(!skipSave){try{localStorage.setItem(LANG_KEY,l);}catch(e){}}
+  applyLang();
+}
+$("langZh").addEventListener("click",function(){setLang("zh");});
+$("langEn").addEventListener("click",function(){setLang("en");});
+
+/* ========== 货架图鉴 ========== */
+var openItemId=null;
+function buildShelf(){
+  var box=$("shelfScroll");box.innerHTML="";
+  ITEMS.forEach(function(it){
+    var b=document.createElement("button");
+    b.type="button";b.className="shelf-item";
+    b.innerHTML='<span class="e">'+it.emoji+'</span><span class="n">'+F(it,"short")+'</span>';
+    b.addEventListener("click",function(){openItemModal(it.id);});
+    box.appendChild(b);
+  });
+}
+$("shelfToggle").addEventListener("click",function(){$("shelfBox").classList.toggle("open");});
+
+function openItemModal(id){
+  var it=itemById(id);if(!it)return;
+  openItemId=id;
+  $("imEmoji").textContent=it.emoji;
+  $("imName").textContent=F(it,"name");
+  var kws=F(it,"kw").split(" · ");
+  var html="";
+  for(var i=0;i<kws.length;i++)html+='<span class="tag">'+kws[i]+'</span>';
+  html+='<span class="tag mbti">'+it.mbti+'</span>';
+  $("imKw").innerHTML=html;
+  $("imLove").textContent=F(it,"love");
+  $("imMbti").textContent=it.mbti+" "+t("mbtiNote");
+  $("imPair").textContent=F(it,"pair");
+  openModal("itemModal");
+}
+function openModal(id){$(id).classList.add("show");document.body.style.overflow="hidden";}
+function closeModal(id){$(id).classList.remove("show");document.body.style.overflow="";if(id==="itemModal")openItemId=null;}
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click",function(){closeModal(b.getAttribute("data-close"));});
+});
+document.querySelectorAll(".modal-mask").forEach(function(m){
+  m.addEventListener("click",function(e){if(e.target===m)closeModal(m.id);});
+});
+
+/* ========== 答题 ========== */
+function renderQuestion(anim){
+  var q=QS[S.cur];
+  $("qnow").textContent=("0"+(S.cur+1)).slice(-2);
+  $("qhint").textContent=HINTS[lang][S.cur];
+  $("progbar").style.width=(S.cur/QS.length*100)+"%";
+  $("qtag").textContent=t("qTag")(S.cur+1,q.tag[lang]);
+  $("qtitle").textContent=q.t[lang];
+  var box=$("opts");box.innerHTML="";
+  var letters=["A","B","C","D"];
+  q.opts.forEach(function(o,idx){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";
+    if(S.answers[S.cur]===idx)b.classList.add("picked");
+    b.innerHTML='<span class="dot">'+letters[idx]+'</span><span>'+o.x[lang]+'</span>';
+    b.addEventListener("click",function(){pickOption(idx,b);});
+    box.appendChild(b);
+  });
+  $("btnPrev").disabled=(S.cur===0);
+  $("navTip").textContent=(S.cur===QS.length-1)?t("navTipLast"):t("navTip");
+  if(anim){
+    var c=$("qcard");
+    c.classList.remove("anim-in");c.classList.add("anim-out");
+    setTimeout(function(){c.classList.remove("anim-out");c.classList.add("anim-in");},280);
+  }
+}
+function gotoQuestion(idx){
+  S.cur=idx;
+  var c=$("qcard");
+  c.classList.remove("anim-in");c.classList.add("anim-out");
+  setTimeout(function(){
+    renderQuestion(false);
+    c.classList.remove("anim-out");c.classList.add("anim-in");
+  },280);
+}
+function pickOption(idx,btn){
+  S.answers[S.cur]=idx;
+  document.querySelectorAll(".opt").forEach(function(o){o.classList.remove("picked");});
+  btn.classList.add("picked");
+  $("progbar").style.width=((S.cur+1)/QS.length*100)+"%";
+  setTimeout(function(){
+    if(S.cur<QS.length-1)gotoQuestion(S.cur+1);
+    else finishQuiz();
+  },380);
+}
+$("btnPrev").addEventListener("click",function(){if(S.cur>0)gotoQuestion(S.cur-1);});
+$("btnStart").addEventListener("click",function(){
+  S.name=$("nick").value.trim();
+  resetAnswers();S.cur=0;
+  show("scr-quiz");
+  renderQuestion(false);
+  $("qcard").classList.add("anim-in");
+});
+function finishQuiz(){
+  var pr=$("printing");pr.classList.add("show");
+  setTimeout(function(){
+    pr.classList.remove("show");
+    S.result=calcResult(S.answers,S.name);
+    S.shareMode=false;S.saved=false;
+    updateShareURL(S.result);
+    renderResult(S.result,false);
+    show("scr-result");
+  },1400);
+}
+
+/* ========== 分享链接 ========== */
+function baseURL(){return location.href.split("?")[0];}
+function buildShareURL(r){
+  return baseURL()+"?item="+r.item+"&sub="+r.sub
+    +"&name="+encodeURIComponent(r.name||"")
+    +"&s="+r.dims.join("-")+"&lang="+lang;
+}
+function updateShareURL(r){try{history.replaceState(null,"",buildShareURL(r));}catch(e){}}
+function loadFromURL(){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return null;}
+  var item=parseInt(p.get("item"),10),sub=parseInt(p.get("sub"),10);
+  if(!itemById(item)||!itemById(sub)||item===sub)return null;
+  var s=(p.get("s")||"").split("-").map(function(v){return parseInt(v,10);});
+  var dims=[0,1,2,3].map(function(i){
+    var v=(s&&s.length===4&&!isNaN(s[i]))?s[i]:50;
+    return Math.max(5,Math.min(99,v));
+  });
+  return {item:item,sub:sub,dims:dims,name:(p.get("name")||"").slice(0,16),time:Date.now(),lang:(p.get("lang")==="en"?"en":"zh")};
+}
+
+/* ========== 条形码 ========== */
+function hashCode(str){var h=0;for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0;}return Math.abs(h);}
+function makeBarcode(seedStr){
+  var seed=hashCode(seedStr)||12345;
+  var rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;};
+  var html="";
+  for(var i=0;i<52;i++){
+    var w=(1+Math.floor(rnd()*3))+"px";
+    var cls=rnd()>0.65?"s":"";
+    if(rnd()>0.3)html+='<span class="'+cls+'" style="width:'+w+'"></span>';
+    else html+='<span class="'+cls+'" style="width:'+w+';background:transparent"></span>';
+  }
+  return html;
+}
+function bcCode(r){
+  var n=r.name?("-"+hashCode(r.name).toString(36).toUpperCase().slice(0,4)):"";
+  return "LOVE-2AM"+n+"-"+("0"+r.item).slice(-2)+("0"+r.sub).slice(-2);
+}
+function fmtTime(ts){
+  var d=new Date(ts),p=function(n){return ("0"+n).slice(-2);};
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+
+/* ========== 结果渲染 ========== */
+function renderResult(r,isShare){
+  S.result=r;S.shareMode=!!isShare;
+  var main=itemById(r.item),sub=itemById(r.sub);
+  var pair=main.pairId?itemById(main.pairId):null;
+  var banner=$("shareBanner");
+  if(isShare){
+    banner.classList.add("show");
+    $("shareBannerText").innerHTML=t("banner")(r.name?(" "+escHTML(r.name)+" "):(lang==="zh"?"好友":"a friend"));
+  }else{
+    banner.classList.remove("show");
+  }
+  var dimHTML="",dimNames=t("dims");
+  for(var i=0;i<4;i++){
+    dimHTML+='<div class="dim-row"><div class="dim-label"><b>'+dimNames[i]+'</b><span class="pct">'+r.dims[i]+'%</span></div>'
+      +'<div class="dim-track"><div class="dim-fill'+(i%2?' alt':'')+'" data-w="'+r.dims[i]+'"></div></div></div>';
+  }
+  var pairInner=pair
+    ?('<span class="e">'+pair.emoji+'</span><span>'+t("pairNamed")(F(main,"pair"),F(pair,"short"))+'</span>')
+    :('<span class="e">🍱</span><span>'+t("pairPlain")(F(main,"pair"),F(main,"short"))+'</span>');
+  var kws=F(main,"kw").split(" · ");
+
+  $("receipt").innerHTML=
+    '<div class="rp-head">'
+    +'<div class="rp-store">🏪 '+(lang==="zh"?"凌晨两点爱情便利店":"The 2 A.M. Love Konbini")+'</div>'
+    +'<div class="rp-store-sub">LOVE · KONBINI · 24H</div>'
+    +'<div class="rp-meta"><span>'+t("rpSold")+fmtTime(r.time)+'</span><span>'+t("rpClerk")+'</span></div>'
+    +'<div class="rp-meta"><span>'+t("rpCustomer")+(r.name?escHTML(r.name):t("guest"))+'</span><span>'+t("rpOrder")+hashCode(r.time+""+r.item).toString(36).toUpperCase().slice(0,8)+'</span></div>'
+    +'</div>'
+    +'<hr class="rp-dash">'
+    +'<div class="rp-sec-t">'+t("rpTop1")+'</div>'
+    +'<div class="top1-rank">'+t("rpLimited")+'</div>'
+    +'<span class="top1-emoji">'+main.emoji+'</span>'
+    +'<div class="top1-name">'+F(main,"name")+'</div>'
+    +'<div class="tags"><span class="tag">'+kws[0]+'</span>'+(kws[1]?'<span class="tag">'+kws[1]+'</span>':'')+'<span class="tag mbti">'+t("leaning")+main.mbti+'</span></div>'
+    +'<hr class="rp-dash">'
+    +'<div class="rp-sec-t">'+t("rpSub")+'</div>'
+    +'<div class="sub-item"><span class="e">'+sub.emoji+'</span><span class="t"><b>'+F(sub,"name")+'</b><span>'+F(sub,"kw")+' ｜ '+t("leaning").replace("🧠 ","")+sub.mbti+'</span></span></div>'
+    +'<hr class="rp-dash">'
+    +'<div class="rp-sec-t">'+t("rpDims")+'</div>'
+    +'<div class="dims">'+dimHTML+'</div>'
+    +'<hr class="rp-dash">'
+    +'<div class="rp-sec-t">'+t("rpLove")+'</div>'
+    +'<p class="love-text">'+F(main,"love")+t("loveCombo")(F(sub,"short"),F(sub,"love"))+'</p>'
+    +'<hr class="rp-dash">'
+    +'<div class="rp-sec-t">'+t("rpPair")+'</div>'
+    +'<div class="pair-box">'+pairInner+'</div>'
+    +'<hr class="rp-dash">'
+    +'<div class="barcode">'+makeBarcode(bcCode(r)+r.time)+'</div>'
+    +'<div class="bc-code">'+bcCode(r)+'</div>'
+    +'<div class="rp-foot">'+t("rpFoot")+'</div>';
+
+  var sv=$("btnSave");
+  sv.style.display=isShare?"none":"";
+  sv.disabled=S.saved;
+  sv.innerHTML=S.saved?t("btnSaveDone"):t("btnSave");
+  $("btnJoin").style.display=isShare?"":"none";
+  setTimeout(function(){
+    document.querySelectorAll(".dim-fill").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%";});
+  },120);
+}
+
+/* ========== 复制文案 ========== */
+function shortCopyText(r){
+  var main=itemById(r.item);
+  return t("shareShort")(F(main,"name"),main.mbti,F(main,"pair"));
+}
+function bar(p){
+  var f=Math.round(p/10),s="",i;
+  for(i=0;i<f;i++)s+="█";
+  for(i=f;i<10;i++)s+="░";
+  return s;
+}
+function longCopyText(r){
+  var main=itemById(r.item),sub=itemById(r.sub);
+  var bars=[],pcts=[],dims=t("dims");
+  for(var i=0;i<4;i++){bars.push(bar(r.dims[i]));pcts.push(r.dims[i]);}
+  return t("shareLong")({
+    time:fmtTime(r.time),
+    who:r.name||t("guest"),
+    code:bcCode(r),
+    mEmoji:main.emoji,mName:F(main,"name"),mKw:F(main,"kw"),mMbti:main.mbti,mLove:F(main,"love"),mPair:F(main,"pair"),
+    sEmoji:sub.emoji,sName:F(sub,"name"),sKw:F(sub,"kw"),sMbti:sub.mbti,sLove:F(sub,"love"),sShort:F(sub,"short"),
+    dims:dims,bars:bars,pcts:pcts,
+    url:buildShareURL(r)
+  });
+}
+var tipEl=null,tipTimer=null;
+function toast(msg,anchor){
+  if(tipEl&&tipEl.parentNode)tipEl.parentNode.removeChild(tipEl);
+  clearTimeout(tipTimer);
+  tipEl=document.createElement("div");
+  tipEl.className="bubble-tip";tipEl.textContent=msg;
+  var host=(anchor&&anchor.parentNode)?anchor:$("actions");
+  var pos=window.getComputedStyle(host).position;
+  if(!pos||pos==="static")host.style.position="relative";
+  host.appendChild(tipEl);
+  requestAnimationFrame(function(){tipEl.classList.add("show");});
+  tipTimer=setTimeout(function(){
+    if(tipEl){tipEl.classList.remove("show");setTimeout(function(){if(tipEl&&tipEl.parentNode)tipEl.parentNode.removeChild(tipEl);},400);}
+  },2600);
+}
+function copyText(txt,btn,msg){
+  var done=function(){toast(msg,btn);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt,done);});
+  }else{fallbackCopy(txt,done);}
+}
+function fallbackCopy(txt,done){
+  try{
+    var ta=document.createElement("textarea");
+    ta.value=txt;ta.style.cssText="position:fixed;left:-9999px;top:0;";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    document.execCommand("copy");document.body.removeChild(ta);done();
+  }catch(e){toast(t("toastFail"),null);}
+}
+$("btnCopyShort").addEventListener("click",function(){if(S.result)copyText(shortCopyText(S.result),this,t("toastShort"));});
+$("btnCopyLong").addEventListener("click",function(){if(S.result)copyText(longCopyText(S.result),this,t("toastLong"));});
+$("btnCopyLink").addEventListener("click",function(){if(S.result)copyText(buildShareURL(S.result),this,t("toastLink"));});
+
+function restart(){
+  resetAnswers();S.cur=0;S.result=null;S.saved=false;
+  try{history.replaceState(null,"",baseURL()+"?lang="+lang);}catch(e){}
+  $("shareBanner").classList.remove("show");
+  show("scr-home");
+}
+$("btnAgain").addEventListener("click",restart);
+$("btnJoin").addEventListener("click",restart);
+
+/* ========== 历史记录 ========== */
+function getHist(){try{var a=JSON.parse(localStorage.getItem(HIST_KEY)||"[]");return (a instanceof Array)?a:[];}catch(e){return [];}}
+function setHist(a){try{localStorage.setItem(HIST_KEY,JSON.stringify(a.slice(0,20)));}catch(e){}}
+$("btnSave").addEventListener("click",function(){
+  if(!S.result||S.saved)return;
+  var h=getHist();
+  h.unshift({item:S.result.item,sub:S.result.sub,dims:S.result.dims,name:S.result.name,time:S.result.time,lang:lang});
+  setHist(h);
+  S.saved=true;
+  this.disabled=true;this.innerHTML=t("btnSaveDone");
+  toast(t("toastSave"),this);
+});
+function renderHist(){
+  var h=getHist(),box=$("histList");
+  box.innerHTML="";
+  if(!h.length){
+    box.innerHTML='<p class="hist-empty">'+(histClearedFlag?t("histCleared"):t("histEmpty"))+'</p>';
+    $("btnClearHist").style.display="none";
+    return;
+  }
+  $("btnClearHist").style.display="";
+  h.forEach(function(rec){
+    var it=itemById(rec.item);if(!it)return;
+    var sit=itemById(rec.sub);
+    var b=document.createElement("button");
+    b.type="button";b.className="hist-item";
+    b.innerHTML='<span class="e">'+it.emoji+'</span><span class="t"><b>'+it[lang].short+(rec.name?' · '+escHTML(rec.name):'')+'</b><span>'+fmtTime(rec.time)+' ｜ '+t("histSub")+(sit?sit[lang].short:"—")+'</span></span><span style="color:#A8D8EA;">'+t("histView")+'</span>';
+    b.addEventListener("click",function(){
+      closeModal("histModal");
+      if(rec.lang&&rec.lang!==lang)setLang(rec.lang,true);
+      S.shareMode=false;S.saved=true;
+      renderResult({item:rec.item,sub:rec.sub,dims:rec.dims,name:rec.name||"",time:rec.time},false);
+      $("btnSave").disabled=true;$("btnSave").innerHTML=t("btnSaveDone");
+      updateShareURL(S.result);
+      show("scr-result");
+    });
+    box.appendChild(b);
+  });
+}
+var histClearedFlag=false;
+$("btnHistory").addEventListener("click",function(){histClearedFlag=false;renderHist();openModal("histModal");});
+$("btnClearHist").addEventListener("click",function(){
+  if(!getHist().length)return;
+  if(window.confirm(t("confirmClear"))){
+    try{localStorage.removeItem(HIST_KEY);}catch(e){}
+    histClearedFlag=true;renderHist();
+  }
+});
+
+/* ========== 装饰 ========== */
+(function deco(){
+  var d=$("deco"),i;
+  for(i=0;i<14;i++){
+    var s=document.createElement("div");
+    s.className="star"+(i%3===0?" pink":"");
+    var sz=8+Math.random()*12;
+    s.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*96)+"%;top:"+(Math.random()*96)+"%;animation-delay:"+(Math.random()*4)+"s;animation-duration:"+(3.5+Math.random()*3)+"s;";
+    d.appendChild(s);
+  }
+  for(i=0;i<8;i++){
+    var b=document.createElement("div");
+    b.className="bubble";
+    var bs=14+Math.random()*26;
+    b.style.cssText="width:"+bs+"px;height:"+bs+"px;left:"+(Math.random()*94)+"%;bottom:-40px;animation-duration:"+(16+Math.random()*18)+"s;animation-delay:"+(Math.random()*16)+"s;";
+    d.appendChild(b);
+  }
+})();
+
+/* ========== 启动 ========== */
+(function init(){
+  var shared=loadFromURL();
+  var initLang="zh";
+  if(shared&&shared.lang)initLang=shared.lang;
+  else{
+    var p;try{p=new URLSearchParams(location.search);}catch(e){p=null;}
+    var urlLang=p?p.get("lang"):null;
+    if(urlLang==="en"||urlLang==="zh")initLang=urlLang;
+    else{
+      try{
+        var savedLang=localStorage.getItem(LANG_KEY);
+        if(savedLang==="en"||savedLang==="zh")initLang=savedLang;
+        else if((navigator.language||"").toLowerCase().indexOf("zh")!==0)initLang="en";
+      }catch(e){}
+    }
+  }
+  setLang(initLang,true);
+  if(shared){
+    renderResult(shared,true);
+    show("scr-result");
+  }else{
+    show("scr-home");
+  }
+})();
+})();
+</script>
+</body>
+</html>
