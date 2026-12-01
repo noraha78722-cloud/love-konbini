@@ -85,8 +85,21 @@ body.en h1.title{font-size:27px;letter-spacing:.02em;}
 .shelf-head .arrow{transition:transform .35s;color:var(--blue-deep);font-size:13px;flex:0 0 auto;}
 .shelf-box.open .shelf-head .arrow{transform:rotate(180deg);}
 .shelf-body{max-height:0;transition:max-height .5s ease;overflow:hidden;}
-.shelf-box.open .shelf-body{max-height:460px;overflow-y:auto;}
-.shelf-scroll{display:flex;gap:12px;padding:4px 18px 20px;}
+.shelf-box.open .shelf-body{max-height:460px;}
+.shelf-scroll{
+  display:flex;gap:12px;padding:4px 18px 14px;
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:var(--blue) transparent;
+  cursor:grab;
+}
+.shelf-scroll.dragging{cursor:grabbing;}
+.shelf-scroll.dragging .shelf-item{pointer-events:none;}
+.shelf-scroll::-webkit-scrollbar{height:6px;}
+.shelf-scroll::-webkit-scrollbar-thumb{background:var(--blue);border-radius:99px;}
+.shelf-scroll::-webkit-scrollbar-track{background:transparent;}
+.shelf-item{scroll-snap-align:start;}
 .shelf-item{flex:0 0 100px;background:#fff;border:1.5px solid #EDF3F8;border-radius:16px;padding:14px 8px;text-align:center;transition:.25s;box-shadow:0 4px 10px rgba(122,158,180,.08);}
 .shelf-item:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 8px 18px rgba(232,160,176,.22);}
 .shelf-item .e{font-size:30px;display:block;margin-bottom:8px;}
@@ -354,7 +367,7 @@ zh:{
   nickLabel:"🧾 输入你的昵称 / 代号（选填，将印在专属小票上）",
   nickPh:"比如：Nora、深夜关东煮爱好者…",
   shelfTitle:"🍓 便利店货架图鉴 · 全部 18 款单品",
-  shelfTip:"💡 点击任意单品，可提前查看它的恋爱底色与 MBTI 偏向",
+  shelfTip:"💡 左右滑动（电脑可按住拖动）浏览全部 · 点击单品查看恋爱底色与 MBTI 偏向",
   btnStart:"🚪 推开便利店玻璃门 · 开始测试",
   btnHistory:"🗂 查看历史小票记录",
   homeFoot:"🌙 本店只在深夜营业 · 15 道情境小题 · 约 3 分钟<br>测试结果仅供娱乐参考，愿你被温柔以待 💗",
@@ -770,6 +783,29 @@ function buildShelf(){
 }
 $("shelfToggle").addEventListener("click",function(){$("shelfBox").classList.toggle("open");});
 
+/* 货架横向滚动：手机端原生滑动 + 电脑端鼠标拖拽 */
+(function(){
+  var el=$("shelfScroll");
+  var down=false,startX=0,startLeft=0,moved=0;
+  el.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch")return; /* 触屏用原生滚动 */
+    down=true;moved=0;startX=e.clientX;startLeft=el.scrollLeft;
+    el.classList.add("dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!down)return;
+    var dx=e.clientX-startX;
+    moved=Math.max(moved,Math.abs(dx));
+    el.scrollLeft=startLeft-dx;
+  });
+  window.addEventListener("pointerup",function(){down=false;el.classList.remove("dragging");});
+  window.addEventListener("pointercancel",function(){down=false;el.classList.remove("dragging");});
+  /* 拖拽结束后抑制误触点击 */
+  el.addEventListener("click",function(e){
+    if(moved>6){e.stopPropagation();e.preventDefault();moved=0;}
+  },true);
+})();
+
 function openItemModal(id){
   var it=itemById(id);if(!it)return;
   openItemId=id;
@@ -1127,4 +1163,6 @@ $("btnClearHist").addEventListener("click",function(){
 })();
 </script>
 </body>
+</html>
+>
 </html>
